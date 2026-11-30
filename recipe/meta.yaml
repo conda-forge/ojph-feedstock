@@ -25,9 +25,7 @@ requirements:
     - pip
     - setuptools
     - nanobind
-    # The shared C++ library of the OpenJPH fork; its run_exports pin the
-    # run time libojph to the same <major>.<minor>.
-    - libojph >=1.2.2,<1.3
+    - libojph
   run:
     - python
     - numpy >=2.1
