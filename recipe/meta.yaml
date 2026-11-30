@@ -1,4 +1,4 @@
-{% set version = "0.11.1" %}
+{% set version = "0.11.3" %}
 
 package:
   name: ojph
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/o/ojph/ojph-{{ version }}.tar.gz
-  sha256: 2c719c3460bf9c0da66c21f0c61f335c8fe0c6be328b25edca2568e07313b3e3
+  sha256: 9f5a7b0976fb956e3f01a871c65a7527752d26d3a71cededa5af9b5e9db87064
 
 build:
   number: 0
@@ -25,9 +25,7 @@ requirements:
     - pip
     - setuptools
     - nanobind
-    # The shared C++ library of the OpenJPH fork; its run_exports pin the
-    # run time libojph to the same <major>.<minor>.
-    - libojph >=1.2.1,<1.3
+    - libojph
   run:
     - python
     - numpy >=2.1
