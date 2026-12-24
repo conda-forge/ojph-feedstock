@@ -1,12 +1,16 @@
-{% set version = "0.11.3" %}
+{% set version = "0.11.4" %}
 
 package:
   name: ojph
   version: {{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/o/ojph/ojph-{{ version }}.tar.gz
-  sha256: 9f5a7b0976fb956e3f01a871c65a7527752d26d3a71cededa5af9b5e9db87064
+  # From GitHub, not PyPI: the upload to PyPI can come well after the tag.
+  # A clone and not the tag's tarball, because the tarball contains the names
+  # of the branches at the tagged commit (ojph/_static_version.py is
+  # export-subst), so its checksum changes when main moves on.
+  git_url: https://github.com/ramonaoptics/ojph.git
+  git_rev: {{ version }}
 
 build:
   number: 0
@@ -35,6 +39,7 @@ test:
     - pip
   commands:
     - pip check
+    - python -c "import ojph; assert ojph.__version__ == '{{ version }}', ojph.__version__"
     - python -c "import numpy as np, ojph; image = np.arange(64 * 48, dtype=np.uint16).reshape(64, 48); data = ojph.imwrite_to_memory(image, wavelet='rev12'); assert (ojph.imread_from_memory(data) == image).all(); assert (ojph.imread_from_memory(data, level=2) == image[::4, ::4]).all()"
   imports:
     - ojph
