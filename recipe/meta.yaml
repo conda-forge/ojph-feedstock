@@ -1,12 +1,14 @@
-{% set version = "0.11.3" %}
+{% set version = "0.11.5" %}
 
 package:
   name: ojph
   version: {{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/o/ojph/ojph-{{ version }}.tar.gz
-  sha256: 9f5a7b0976fb956e3f01a871c65a7527752d26d3a71cededa5af9b5e9db87064
+  # The sdist attached to the GitHub release, not the one on PyPI: it is the
+  # same file, and it is there before the wheels are built and uploaded.
+  url: https://github.com/ramonaoptics/ojph/releases/download/{{ version }}/ojph-{{ version }}.tar.gz
+  sha256: 9c08856e31c3b861c65a85eeaa6ba05fde675f36ac9104b36a3b6772e2f03c1f
 
 build:
   number: 0
@@ -35,6 +37,7 @@ test:
     - pip
   commands:
     - pip check
+    - python -c "import ojph; assert ojph.__version__ == '{{ version }}', ojph.__version__"
     - python -c "import numpy as np, ojph; image = np.arange(64 * 48, dtype=np.uint16).reshape(64, 48); data = ojph.imwrite_to_memory(image, wavelet='rev12'); assert (ojph.imread_from_memory(data) == image).all(); assert (ojph.imread_from_memory(data, level=2) == image[::4, ::4]).all()"
   imports:
     - ojph
