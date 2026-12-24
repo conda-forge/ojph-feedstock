@@ -6,11 +6,8 @@ package:
 
 source:
   # From GitHub, not PyPI: the upload to PyPI can come well after the tag.
-  # A clone and not the tag's tarball, because the tarball contains the names
-  # of the branches at the tagged commit (ojph/_static_version.py is
-  # export-subst), so its checksum changes when main moves on.
-  git_url: https://github.com/ramonaoptics/ojph.git
-  git_rev: {{ version }}
+  url: https://github.com/ramonaoptics/ojph/archive/refs/tags/{{ version }}.tar.gz
+  sha256: f834f00515c2f53527ba043f7de729034fb1a3deef4cc3df8404bf37f4c663e6
 
 build:
   number: 0
