@@ -1,4 +1,4 @@
-{% set version = "0.11.5" %}
+{% set version = "0.12.0" %}
 
 package:
   name: ojph
@@ -8,7 +8,7 @@ source:
   # The sdist attached to the GitHub release, not the one on PyPI: it is the
   # same file, and it is there before the wheels are built and uploaded.
   url: https://github.com/ramonaoptics/ojph/releases/download/{{ version }}/ojph-{{ version }}.tar.gz
-  sha256: 9c08856e31c3b861c65a85eeaa6ba05fde675f36ac9104b36a3b6772e2f03c1f
+  sha256: 167d3767ef00e2b5bc956de45a460960b032523f8a0f9603998fb26407e74b1a
 
 build:
   number: 0
